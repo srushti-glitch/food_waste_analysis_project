@@ -40,5 +40,5 @@ food_waste_project/
 
 ### 1️⃣ Clone Repository
 ```bash
-git clone https://github.com/your-username/food_waste_project.git
+git clone https://github.com/srushti-glitch/food_waste_project.git
 cd food_waste_project

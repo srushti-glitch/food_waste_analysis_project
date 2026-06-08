@@ -1,7 +1,8 @@
 import pandas as pd
 from sqlalchemy import create_engine
 
-# MySQL connection
+from sqlalchemy import create_engine
+
 engine = create_engine(
     "mysql+pymysql://fooduser:food123@localhost:3306/food_waste_db"
 )

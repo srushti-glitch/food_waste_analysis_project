@@ -13,3 +13,4 @@ ORDER BY waste DESC;
 SELECT restaurant_id, SUM(quantity_kg) AS waste
 FROM food_waste
 GROUP BY restaurant_id;
+

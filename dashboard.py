@@ -12,15 +12,24 @@ st.set_page_config(
 )
 
 # ------------------ DB CONNECTION ------------------
+from sqlalchemy import text
+
 username = "fooduser"
 password = quote_plus("food123")
 database = "food_waste_db"
 
 engine = create_engine(
-    f"mysql+mysqlconnector://{username}:{password}@localhost/{database}"
+    f"mysql+mysqlconnector://{username}:{password}@localhost/{database}",
+    pool_pre_ping=True
 )
 
-df = pd.read_sql("SELECT * FROM food_waste", engine)
+@st.cache_data
+def load_data():
+    with engine.connect() as connection:
+        df = pd.read_sql(text("SELECT * FROM food_waste"), connection)
+    return df
+
+df = load_data()
 
 # ------------------ TITLE ------------------
 st.title("🍽️ Food Waste Analytics Dashboard")
